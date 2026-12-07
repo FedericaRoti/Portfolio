@@ -1,6 +1,7 @@
 ---
 import '../styles/progetti.css';
 import { prodotti } from '../data/progetti';
+import StoriaBosco from './StoriaBosco.astro';
 import PannelloProgetto from './PannelloProgetto.astro';
 import PannelloSiti from './PannelloSiti.astro';
 ---
@@ -12,6 +13,7 @@ import PannelloSiti from './PannelloSiti.astro';
       <p class="lead">Prima i prodotti che costruisco, poi i siti che ho fatto per altri. Lavori veri, alcuni ancora in corso.</p>
       <h2 class="giant bri heavy">Progetti<span class="dot">.</span></h2>
     </section>
+    <StoriaBosco />
     {prodotti.map(p => <PannelloProgetto progetto={p} />)}
     <PannelloSiti />
   </div>

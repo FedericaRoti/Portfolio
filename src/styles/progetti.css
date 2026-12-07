@@ -33,21 +33,34 @@
 .work .media { position: absolute; right: var(--gutter); bottom: 8dvh; width: min(54vw, 88dvh); }
 .p-nero .media { background: rgba(243, 241, 236, .1); }
 .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-/* Cornice di tablet con le schermate dell'app: sovrapposte, la prima visibile; scripts/nastro.ts le fa cambiare con lo scorrimento */
-.work .tablet {
-  position: absolute; right: var(--gutter); bottom: 8dvh; width: min(57vw, 90dvh);
-  aspect-ratio: 3 / 2; padding: clamp(10px, 1.3vw, 18px);
-  border-radius: clamp(20px, 2.4vw, 34px); background: var(--nero);
-  box-shadow: 0 30px 60px -36px rgba(20, 20, 20, .75), inset 0 0 0 2px rgba(243, 241, 236, .14);
+/* Storia del Bosco: pannello largo, palco fermo a tutto schermo, capitoli sovrapposti (scripts/nastro.ts) */
+.panel.storia { width: calc(100vw + var(--passi) * 65vw); padding: 0; }
+.storia-palco { position: relative; width: 100vw; height: 100%; overflow: hidden; }
+/* isolation: senza, titolo e testo di un capitolo coperto affiorano sopra quello successivo */
+.capitolo { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
+.vista {
+  position: absolute; right: var(--gutter); bottom: 8dvh; width: min(60vw, 108dvh);
+  aspect-ratio: var(--ar); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 30px 70px -36px rgba(20, 20, 20, .8);
 }
-.p-nero .tablet { background: #2b2926; }
-.tablet-schermo { position: relative; width: 100%; height: 100%; border-radius: clamp(8px, 1vw, 14px); overflow: hidden; background: #e8e0d4; }
-.tablet .schermata { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
-.tablet .schermata.prima { opacity: 1; }
-.work .info { position: absolute; left: var(--gutter); bottom: 22dvh; width: min(30vw, 380px); display: grid; gap: 14px; justify-items: start; }
+.p-nero .vista { box-shadow: 0 0 0 1px rgba(243, 241, 236, .16); }
+.vista img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.indice { display: flex; gap: 18px; }
+.work .info .indice { font-size: 14px; margin-bottom: 8px; }
+.indice span { padding-bottom: 4px; border-bottom: 3px solid transparent; opacity: .55; }
+.indice .qui { opacity: 1; border-color: currentColor; font-weight: 600; }
+.work .info { z-index: 1; position: absolute; left: var(--gutter); bottom: 22dvh; width: min(30vw, 380px); display: grid; gap: 14px; justify-items: start; }
 .work .info p { margin: 0; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.45; }
 .work .meta { font-size: 14px; }
+.work .info .dettagli { font-size: 15px; padding-top: 12px; border-top: 1px solid currentColor; }
 
+/* Echo: il nome ritorna a cascata verso destra, sempre più tenue */
+.work .giant { z-index: 1; }
+.eco span {
+  position: absolute; white-space: nowrap; color: var(--arancio); font-size: min(19vw, 30dvh);
+  left: calc(var(--gutter) + var(--i) * 13.5vw); top: calc(11dvh + var(--i) * 14dvh);
+  opacity: calc(1.05 - var(--i) * .21);
+}
 
 /* Pannello dei siti: titolo più piccolo dei prodotti e schede affiancate in basso */
 .sites .giant { left: var(--gutter); top: 12dvh; font-size: min(12vw, 18dvh); }
@@ -82,7 +95,14 @@
   /* In fondo 120px per la scimmietta ferma nell'angolo (scimmia.css) */
   .panel { width: auto; height: auto; min-height: 0; padding: 88px 20px 120px; }
   .giant { position: static; display: block; }
-  .intro .lead, .work .info, .work .media, .work .tablet { position: static; width: auto; margin-top: 24px; }
+  .intro .lead, .work .info, .work .media { position: static; width: auto; margin-top: 24px; }
+  .panel.storia { width: auto; padding: 0; }
+  .storia-palco { width: auto; height: auto; }
+  .capitolo { position: relative; padding: 88px 20px 120px; }
+  .vista { position: static; display: grid; gap: 14px; width: auto; aspect-ratio: auto; margin-top: 24px; overflow: visible; box-shadow: none; }
+  .p-nero .vista { box-shadow: none; }
+  .vista img { position: static; height: auto; border-radius: 10px; }
+  .eco span { position: static; display: block; font-size: 15vw; line-height: .82; margin-left: calc(var(--i) * 11vw); }
   .work .giant { font-size: 21vw; }
   .work .giant.light { font-size: 15vw; }
   .work .giant.long { font-size: 11.5vw; white-space: normal; }
@@ -95,4 +115,11 @@
 @media (prefers-reduced-motion: reduce) {
   .track { display: block; width: auto; }
   .panel { width: auto; }
+  .panel.storia { width: auto; height: auto; }
+  .storia-palco { width: auto; height: auto; }
+}
+/* Senza animazioni i capitoli sono schermate una sotto l'altra, con la prima immagine di ciascuno */
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .capitolo { position: relative; height: 100dvh; }
+  .vista img + img { display: none; }
 }

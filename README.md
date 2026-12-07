@@ -8,7 +8,7 @@ Online: https://federica-rotiroti.vercel.app/
 
 - **Hero tipografica.** Il titolo è composto lettera per lettera con un font variabile: avvicinando il cursore le lettere cambiano peso e larghezza, si spostano e, oltre una soglia, cambiano colore. All'apertura un passaggio automatico mostra l'effetto una volta.
 - **Nastro orizzontale dei progetti.** Scorrendo in verticale i pannelli si muovono in orizzontale (ScrollTrigger con `pin` e `scrub`). Parole giganti e immagini viaggiano a velocità diverse, per dare profondità. Alla fine il nastro sosta sull'ultimo pannello.
-- **Tablet con le schermate.** I progetti mostrano le loro schermate dentro la cornice di un tablet disegnata in CSS. Le schermate cambiano con una dissolvenza legata allo scroll.
+- **Il Bosco di Bobo in tre capitoli.** Il pannello resta fermo mentre si scorre e passa dal sito al portale fornitori alla dashboard: cambiano nome, sfondo e schermate, svelati con `clip-path`.
 - **Metodo e contatti.** Due sezioni verticali, con le parole del metodo che entrano una alla volta.
 - **La scimmietta.** Segue lo scroll lungo il bordo basso e cammina: il passo avanza con lo scroll, non con lo spostamento sullo schermo. In ogni sezione prende la posa della scena. Quando ci si ferma, si mette in posa.
 
@@ -19,7 +19,7 @@ Online: https://federica-rotiroti.vercel.app/
 - [GSAP](https://gsap.com) 3.15 con ScrollTrigger
 - [Lenis](https://lenis.darkroom.engineering) 1.3 per lo scroll morbido, sincronizzato con il ticker di GSAP
 - Font da Google Fonts: Bricolage Grotesque (titoli, assi `wght`, `wdth`, `opsz`) e Figtree (testo)
-- Immagini in WebP, circa 2,7 MB in totale nella build
+- Immagini in WebP, circa 3 MB in totale nella build
 - Pubblicato su Vercel
 
 ## Scelte che ho fatto

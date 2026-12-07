@@ -1,0 +1,25 @@
+---
+// Il Bosco di Bobo in un solo pannello: scorrendo resta fermo e passa dal sito al portale alla dashboard (vedi racconta in scripts/nastro.ts)
+import { bosco } from '../data/progetti';
+---
+
+<section class="panel storia" style={`--passi: ${bosco.length - 1}`}>
+  <div class="storia-palco">
+    {bosco.map((c, i) => (
+      <div data-tone={c.fondo === 'nero' ? 'dark' : 'light'} data-scena={c.scena} class:list={['capitolo', 'work', `p-${c.fondo}`]}>
+        <h3 class:list={['giant', 'bri', 'long', c.peso]}>{c.nome}</h3>
+        <div class="info">
+          <p class="indice" aria-hidden="true">
+            {bosco.map((altro, j) => <span class:list={{ qui: i === j }}>{altro.breve}</span>)}
+          </p>
+          <p class="meta soft">{c.meta}</p>
+          <p>{c.testo}</p>
+          <p class="dettagli soft">{c.dettagli}</p>
+        </div>
+        <div class="vista" style={`--ar: ${c.formato}`}>
+          {c.schermi.map(m => <img src={m.src} alt={m.alt} loading="lazy" />)}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

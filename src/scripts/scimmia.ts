@@ -13,8 +13,8 @@ const POSE: Record<string, Posa> = {
   passaggio: { src: '/assets/scimmia/passaggio.webp', scala: 1, fondo: 556 },
   cammina2: { src: '/assets/scimmia/cammina-2.webp', scala: 1, fondo: 551 },
   hero: { src: '/assets/scimmia/hero.webp', scala: .9, fondo: 570 },
-  hando: { src: '/assets/scimmia/hando.webp', scala: 1.13, fondo: 557 },
-  handoPassaggio: { src: '/assets/scimmia/hando-passaggio.webp', scala: 1.13, fondo: 572 },
+  cartelline: { src: '/assets/scimmia/cartelline.webp', scala: 1.13, fondo: 557 },
+  cartellinePassaggio: { src: '/assets/scimmia/cartelline-passaggio.webp', scala: 1.13, fondo: 572 },
   bosco: { src: '/assets/scimmia/bosco.webp', scala: 1.29, fondo: 524 },
   bosco2: { src: '/assets/scimmia/bosco-2.webp', scala: 1.29, fondo: 524 },
   boscoPassaggio: { src: '/assets/scimmia/bosco-passaggio.webp', scala: 1.29, fondo: 524 },
@@ -24,16 +24,17 @@ const POSE: Record<string, Posa> = {
 };
 const CAMMINATA = ['cammina1', 'passaggio', 'cammina2', 'passaggio'];
 const CAMMINATA_BOSCO = ['bosco', 'boscoPassaggio', 'bosco2', 'boscoPassaggio'];
-const CAMMINATA_HANDO = ['hando', 'handoPassaggio'];
+const CAMMINATA_CARTELLINE = ['cartelline', 'cartellinePassaggio'];
 // Un cambio di immagine dentro lo stesso ciclo è un passo, non un cambio di scena: niente saltello
-const CICLI = [CAMMINATA, CAMMINATA_BOSCO, CAMMINATA_HANDO];
+const CICLI = [CAMMINATA, CAMMINATA_BOSCO, CAMMINATA_CARTELLINE];
 
 // "sempre": la posa della scena è già una camminata (cartelline, carriola); "ferma": la prende quando ti fermi
 // La hero non ha posa ferma: la seduta vale solo sul punto (inCima), a metà discesa sarebbe sospesa nel vuoto
 const SCENE: Record<Scena, { sempre?: string; ciclo?: string[]; ferma?: string }> = {
   hero: {},
   base: { ferma: 'base' },
-  hando: { sempre: 'hando', ciclo: CAMMINATA_HANDO },
+  portale: { sempre: 'cartelline', ciclo: CAMMINATA_CARTELLINE },
+  echo: { ferma: 'base' },
   bosco: { sempre: 'bosco', ciclo: CAMMINATA_BOSCO },
   siti: { sempre: 'siti' },
   metodo: { sempre: 'metodo' },
@@ -130,7 +131,7 @@ export function initScimmia() {
     const xInizio = W * .08;
     // Siti: sotto l'immagine di duezero, a destra del suo testo; Metodo: lato destro, libero; Contatti: tra pulsante e link
     // Siti e Metodo: con il rullo e con la matita attraversa il bordo basso, così si vede a lungo. Su Siti resta nel varco tra il testo di duezero e quello di Hyper.Parts
-    const xSiti0 = W * .28, xSiti1 = W * .50, xMetodo0 = W * .88, xMetodo1 = W * .62, xContatti = W * .58;
+    const xSiti0 = W * .33, xSiti1 = W * .46, xMetodo0 = W * .88, xMetodo1 = W * .62, xContatti = W * .58;
     const fineMovimento = altezzaHero + (track.scrollWidth - W) * NASTRO.lunghezza;
     const fineSosta = fineMovimento + H * NASTRO.sosta;
 

@@ -3,27 +3,38 @@ import { gsap, ScrollTrigger } from './scroll';
 import { aggiornaTono } from './tono';
 import { NASTRO } from '../config';
 
-// Le schermate di un tablet stanno sovrapposte: scorrendo si dissolvono una nell'altra.
-// La timeline copre tutta la corsa del tablet, così ogni schermata resta visibile per un tratto uguale; `cambio` sposta il punto del passaggio
-function dissolvenza(tablet: HTMLElement, trigger: ScrollTrigger.Vars, cambio: number) {
-  const schermate = tablet.querySelectorAll<HTMLElement>('.schermata');
-  const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { ...trigger, scrub: true } });
-  schermate.forEach((img, i) => {
-    if (i === 0) return;
-    tl.to(schermate[i - 1], { opacity: 0, duration: .3 }, i + cambio);
-    tl.to(img, { opacity: 1, duration: .3 }, i + cambio);
+// Il pannello del Bosco è largo più schermi: il palco si sposta quanto il nastro, in senso opposto, e quindi sta fermo.
+// Nel frattempo ogni capitolo sale a coprire il precedente e la sua seconda schermata copre la prima
+function racconta(storia: HTMLElement, move: gsap.core.Tween) {
+  const corsa = { trigger: storia, containerAnimation: move, start: 'left left', end: 'right right', scrub: true, invalidateOnRefresh: true };
+  gsap.to(storia.querySelector('.storia-palco'), { x: () => storia.offsetWidth - innerWidth, ease: 'none', scrollTrigger: { ...corsa } });
+  const capitoli = storia.querySelectorAll<HTMLElement>('.capitolo');
+  const tl = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: aggiornaTono, scrollTrigger: { ...corsa } });
+  const intero = 'inset(0% 0% 0% 0%)';
+  capitoli.forEach((c, i) => {
+    if (i) {
+      tl.fromTo(c, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: intero, duration: .3 }, i - .15);
+      tl.from(c.querySelectorAll('.giant, .info, .vista'), { y: 90, duration: .3, stagger: .03 }, i - .12);
+    }
+    const seconda = c.querySelector('.vista img + img');
+    if (seconda) tl.fromTo(seconda, { clipPath: 'inset(0% 0% 0% 100%)' }, { clipPath: intero, duration: .2 }, i + .4);
   });
-  tl.to({}, { duration: schermate.length }, 0);
+  tl.to({}, { duration: capitoli.length }, 0);
+}
+
+// Le copie del nome partono sovrapposte al titolo e si staccano a cascata
+function riecheggia(eco: Element, trigger: ScrollTrigger.Vars) {
+  const copie = eco.querySelectorAll<HTMLElement>('span');
+  const titolo = eco.parentElement!.querySelector<HTMLElement>('.giant')!;
+  gsap.from(copie, {
+    x: (_, el: HTMLElement) => titolo.offsetLeft - el.offsetLeft,
+    y: (_, el: HTMLElement) => titolo.offsetTop - el.offsetTop,
+    ease: 'none',
+    scrollTrigger: { ...trigger, scrub: .4, invalidateOnRefresh: true },
+  });
 }
 
 export function initNastro() {
-  // Su mobile la pagina è una colonna: il tablet cambia schermata mentre attraversa lo schermo in verticale
-  gsap.matchMedia().add('(max-width: 899px) and (prefers-reduced-motion: no-preference)', () => {
-    document.querySelectorAll<HTMLElement>('.tablet').forEach(t => {
-      dissolvenza(t, { trigger: t, start: 'top 70%', end: 'bottom 40%' }, -.15);
-    });
-  });
-
   // gsap.matchMedia crea e smonta da solo le animazioni quando la condizione cambia (per esempio ridimensionando)
   gsap.matchMedia().add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
     const track = document.querySelector<HTMLElement>('.track')!;
@@ -50,12 +61,12 @@ export function initNastro() {
       end: () => '+=' + (distanza() * NASTRO.lunghezza + innerHeight * NASTRO.sosta),
       invalidateOnRefresh: true,
     });
-    // Il tablet cambia schermata mentre il pannello lo attraversa
-    document.querySelectorAll<HTMLElement>('.track .tablet').forEach(t => {
-      dissolvenza(t, { trigger: t.closest('.panel'), containerAnimation: move, start: 'left 60%', end: 'right 65%' }, .3);
+    document.querySelectorAll<HTMLElement>('.track .storia').forEach(s => racconta(s, move));
+    document.querySelectorAll('.track .eco').forEach(e => {
+      riecheggia(e, { trigger: e.closest('.panel'), containerAnimation: move, start: 'left 85%', end: 'left 0%' });
     });
     // Le parole giganti e le immagini viaggiano a velocità diverse dal pannello: profondità
-    document.querySelectorAll<HTMLElement>('.track .giant').forEach(g => {
+    document.querySelectorAll<HTMLElement>('.track .panel:not(.storia) .giant').forEach(g => {
       gsap.fromTo(g, { xPercent: 14 }, { xPercent: -14, ease: 'none', scrollTrigger: { trigger: g.closest('.panel'), containerAnimation: move, start: 'left right', end: 'right left', scrub: true } });
     });
     document.querySelectorAll<HTMLElement>('.track .media').forEach(m => {
